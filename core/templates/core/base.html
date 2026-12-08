@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}Meu Blog{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'hello' %}">Início</a> 
+            <a href="{% url 'sobre' %}">Sobre</a>
+            <a href="{% url 'saudacao' 'André' %}">Saudação</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block conteudo %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Desenvolvido com Django</p>
+    </footer>
+</body>
+</html>
