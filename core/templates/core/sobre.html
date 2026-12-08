@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sobre</title>
-</head>
-<body>
+{% extends 'core/base.html' %}
+
+{% block titulo %}Sobre{% endblock %}
+
+{% block conteudo %}
     <h1>Do que se trata este site?</h1>
     <h3>Este site faz parte de um projeto de aprendizado em django onde ele </h3>    
     <ul>
@@ -13,5 +10,6 @@
         <li>Será usado como um portfolio para compartilhar meus projetos</li>
         <li>Será usado como um portfolio para compartilhar meus textos</li>
     </ul>
-</body>
-</html>
+    <a href="{% url 'hello' %}">Voltar para a página inicial</a>
+    <a href="{% url 'saudacao' 'André' %}">Ir para a página de saudação</a>
+{% endblock %}

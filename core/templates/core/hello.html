@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello</title>
-</head>
-<body>
-    
-</body>
-</html>
+{% extends 'core/base.html' %}
+
+{% block titulo %}Página Inicial - Meu Blog{% endblock %}
+
+{% block conteudo %}
+    <h1>Hello World!</h1>
+    <p>Essa página está herdando o menu e o rodapé do base.html.</p>
+{% endblock %}
