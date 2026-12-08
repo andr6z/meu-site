@@ -16,8 +16,38 @@ nav a {
     margin-right: 15px;
 }
 
+nav a:hover {
+    color: #cccccc;
+}
+
 main {
+    margin: 0 auto;
     max-width: 800px;
-    margin: 20px auto;
-    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.container h1 {
+    text-align: center;
+}
+
+
+footer {
+    background-color: #222222;
+    text-align: center;
+}
+
+footer p {
+    color: #f4f4f9;
 }
