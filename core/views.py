@@ -1,7 +1,12 @@
 from django.shortcuts import render
+from .models import Post
 
 def hello(request):
-    return render(request, 'core/hello.html')
+    posts = Post.objects.filter(publicado=True).order_by('-criado_em')
+    contexto = {
+        'posts': posts,
+    }
+    return render(request, 'core/hello.html', contexto)
 
 def sobre(request):
     contexto = {
