@@ -1,8 +1,18 @@
 {% extends 'core/base.html' %}
 
-{% block titulo %}Página Inicial - Meu Blog{% endblock %}
+{% block titulo %}Início - Meu Blog{% endblock %}
 
 {% block conteudo %}
-    <h1>Hello World!</h1>
-    <p>Essa página está herdando o menu e o rodapé do base.html.</p>
+    <h1>Últimos Posts</h1>
+    <p>Total de posts publicados: {{ posts.count }}</p>
+    {% for post in posts %}
+        <article>
+            <h2>{{ post.titulo }}</h2>
+            <small>Publicado em {{ post.criado_em|date:"d/m/Y H:i" }}</small>
+            <p>{{ post.conteudo|truncatewords:15 }}</p>
+        </article>
+        <hr>
+    {% empty %}
+        <p>Ainda não há nenhum post publicado.</p>
+    {% endfor %}
 {% endblock %}
