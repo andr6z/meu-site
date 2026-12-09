@@ -6,13 +6,16 @@
     <h1>Últimos Posts</h1>
     <p>Total de posts publicados: {{ posts.count }}</p>
     {% for post in posts %}
-        <article>
-            <h2>{{ post.titulo }}</h2>
-            <small>Publicado em {{ post.criado_em|date:"d/m/Y H:i" }}</small>
-            <p>{{ post.conteudo|truncatewords:15 }}</p>
-        </article>
-        <hr>
-    {% empty %}
-        <p>Ainda não há nenhum post publicado.</p>
-    {% endfor %}
+    <article>
+        <h2>
+            <a href="{% url 'detalhe_post' post.id %}">{{ post.titulo }}</a>
+        </h2>
+        <small>Publicado em {{ post.criado_em|date:"d/m/Y H:i" }}</small>
+        <p>{{ post.conteudo|truncatewords:20 }}</p>
+        <a href="{% url 'detalhe_post' post.id %}">Ler post completo</a>
+    </article>
+    <hr>
+{% empty %}
+    <p>Ainda não há nenhum post publicado.</p>
+{% endfor %}
 {% endblock %}
