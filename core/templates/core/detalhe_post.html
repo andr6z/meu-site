@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}{{ post.titulo }} - Meu Blog{% endblock %}
+
+{% block conteudo %}
+    <article>
+        <h1>{{ post.titulo }}</h1>
+        <small>Publicado em {{ post.criado_em|date:"d/m/Y H:i" }}</small>
+        <hr>
+        <div>
+            {{ post.conteudo|linebreaks }}
+        </div>
+    </article>
+
+    <p><a href="{% url 'hello' %}">Voltar para todos os posts</a></p>
+{% endblock %}
