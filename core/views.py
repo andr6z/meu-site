@@ -1,5 +1,6 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from .models import Post
+from .forms import PostForm
 
 def hello(request):
     posts = Post.objects.filter(publicado=True).order_by('-criado_em')
@@ -27,3 +28,17 @@ def detalhe_post(request, post_id):
         'post': post,
     }
     return render(request, 'core/detalhe_post.html', contexto)
+
+def criar_post(request):
+    if request.method == 'POST':
+        form = PostForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('hello')
+    else:
+        form = PostForm()
+
+    contexto = {
+        'form': form,
+    }
+    return render(request, 'core/criar_post.html', contexto)
