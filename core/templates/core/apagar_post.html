@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}Apagar Post - Meu Blog{% endblock %}
+
+{% block conteudo %}
+    <h1>Apagar Post</h1>
+    <p>Tem certeza que deseja apagar o post <strong>"{{ post.titulo }}"</strong>?</p>
+    <p>Essa ação não pode ser desfeita.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Sim, apagar definitivamente</button>
+    </form>
+
+    <p><a href="{% url 'detalhe_post' post.id %}">Cancelar e voltar</a></p>
+{% endblock %}
