@@ -11,6 +11,10 @@
             {{ post.conteudo|linebreaks }}
         </div>
     </article>
+    <div>
+        <a href="{% url 'editar_post' post.id %}">Editar post</a> |
+        <a href="{% url 'apagar_post' post.id %}">Apagar post</a>
+    </div>
 
     <p><a href="{% url 'hello' %}">Voltar para todos os posts</a></p>
 {% endblock %}
