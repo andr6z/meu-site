@@ -34,4 +34,5 @@ urlpatterns = [
     path('post/<int:post_id>/', detalhe_post, name='detalhe_post'),
     path('novo-post/', criar_post, name='criar_post'),
     path('post/<int:post_id>/editar/', editar_post, name='editar_post'),
+    path('post/<int:post_id>/apagar/', apagar_post, name='apagar_post'),
 ]
