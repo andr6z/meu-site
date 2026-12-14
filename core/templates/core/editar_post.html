@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}Editar: {{ post.titulo }} - Meu Blog{% endblock %}
+
+{% block conteudo %}
+    <h1>Editar Post</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salvar Alterações</button>
+    </form>
+
+    <p><a href="{% url 'detalhe_post' post.id %}">Cancelar</a></p>
+{% endblock %}
