@@ -42,3 +42,20 @@ def criar_post(request):
         'form': form,
     }
     return render(request, 'core/criar_post.html', contexto)
+
+def editar_post(request, post_id):
+    post = get_object_or_404(Post, id=post_id)
+
+    if request.method == 'POST':
+        form = PostForm(request.POST, instance=post)
+        if form.is_valid():
+            form.save()
+            return redirect('hello')
+    else:
+        form = PostForm(instance=post)
+
+    contexto = {
+        'form': form,
+        'post': post,
+    }
+    return render(request, 'core/editar_post.html', contexto)
